@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Economics P&amp;L Ledger — AgriOS South Asia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2571dc4c0fdd3fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#14532D',
+        'secondary': '#0369A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F2FE',
+        'on-secondary-container': '#0C4A6E',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-container-low': '#334155',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full bg-surface flex flex-col">
+
+    <!-- Shared Desktop App Shell Header -->
+    <header class="sticky top-0 z-20 bg-surface-container border-b border-outline px-gutter-lg md:px-gutter-xl py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-xl">
+          <!-- Brand Mark -->
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">AgriOS South Asia</span>
+          </div>
+
+          <!-- Primary Navigation -->
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-sm">
+            <a href="../unit-economics-ledger/UnitEconomicsLedger.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-outline inline-flex items-center gap-gutter-xs shrink-0">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">analytics</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Unit Economics</span>
+            </a>
+            <a href="../exception-triage/ExceptionTriage.html" class="px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-low inline-flex items-center gap-gutter-xs shrink-0">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Exception Triage</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Indus Basin Holdings</span>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Live • Synced</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header & Portfolio Filter Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Field-Level Unit Economics Ledger</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Consolidated Rabi &amp; Kharif 2026 P&amp;L across estates, blocks, and tenure profiles.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select aria-label="Filter by estate" class="rounded border border-outline bg-surface-container text-on-surface font-label text-label-md px-gutter-md py-gutter-sm">
+            <option>All Estates (3)</option>
+            <option>Jhang Estate (1,420 Ac)</option>
+            <option>Sargodha Estate (1,240 Ac)</option>
+          </select>
+          <select aria-label="Filter by crop" class="rounded border border-outline bg-surface-container text-on-surface font-label text-label-md px-gutter-md py-gutter-sm">
+            <option>All Crops</option>
+            <option>Wheat</option>
+            <option>Cotton</option>
+            <option>Sugarcane</option>
+          </select>
+          <select aria-label="Filter by tenure type" class="rounded border border-outline bg-surface-container text-on-surface font-label text-label-md px-gutter-md py-gutter-sm">
+            <option>All Tenure Types</option>
+            <option>Owner-Operated</option>
+            <option>Batai Sharecrop</option>
+            <option>Fixed-Cash Lease</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Header KPI Strip (4 Equal-Height Cards) -->
+      <section aria-label="Portfolio financial summary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container text-on-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Revenue (Net)</h2>
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">payments</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">PKR 48.62M</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Net of mandi &amp; trash deductions</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container text-on-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Direct &amp; Allocated Cost</h2>
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">inventory_2</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">PKR 29.14M</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Inputs, water, diesel &amp; labor</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container text-on-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Net Profit / Acre</h2>
+            <span class="material-symbols-outlined text-success" aria-hidden="true">trending_up</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">PKR 41,280</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">+11.4% vs. prior cycle</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container text-on-surface-container border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Realized Cash %</h2>
+            <span class="material-symbols-outlined text-warning" aria-hidden="true">account_balance_wallet</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">76.4%</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PKR 11.48M pending CPRs &amp; Arhtis</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Interactive Tree-Table -->
+      <section aria-label="Estate and field unit economics matrix" class="bg-surface-container border border-outline rounded-md overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Estate → Block P&amp;L Breakdown</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Click any block row to inspect its immutable audit ledger</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline">
+                <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Estate / Field Block</span></th>
+                <th class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">Net Acres</span></th>
+                <th class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">Yield (Md/Ac)</span></th>
+                <th class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">Seed/Fert/Chem</span></th>
+                <th class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">Water &amp; Fuel</span></th>
+                <th class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">Machinery/Labor</span></th>
+                <th class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">Tenure Split</span></th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">Net Margin/Ac</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <!-- Estate Group Header -->
+              <tr class="bg-surface">
+                <td colspan="8" class="px-gutter-lg py-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">expand_more</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Jhang Estate • Chak 42-JB (1,420 Acres)</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Block C-4 -->
+              <tr onclick="openAuditDrawer(&#39;C-4&#39;)" class="hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Block C-4 • Wheat (Akbar-19)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Owner-Operated</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">12.5</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">46.2 Md</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 24,100</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 11,400</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 9,800</span></td>
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline">100% Owner</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="label-md" class="font-label text-label-md text-success">PKR 48,700</span></td>
+              </tr>
+
+              <!-- Block A-2 -->
+              <tr onclick="openAuditDrawer(&#39;A-2&#39;)" class="hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Block A-2 • Cotton (FH-142)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Batai Sharecrop • Hari: M. Tariq</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">18.0</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">28.5 Md</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 31,200</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 14,600</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 12,100</span></td>
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">50/50 Batai</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="label-md" class="font-label text-label-md text-success">PKR 34,900</span></td>
+              </tr>
+
+              <!-- Block B-1 -->
+              <tr onclick="openAuditDrawer(&#39;B-1&#39;)" class="hover:bg-surface-container-low cursor-pointer transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Block B-1 • Sugarcane (CPF-253)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fixed-Cash Lease • Ratoon-1</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">15.0</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">840 Md</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 42,500</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 22,800</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 19,400</span></td>
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">Cash Lease</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="label-md" class="font-label text-label-md text-success">PKR 44,120</span></td>
+              </tr>
+
+              <!-- Sargodha Estate Collapsed Summary -->
+              <tr class="bg-surface">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-on-surface-variant text-body-lg" aria-hidden="true">chevron_right</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Sargodha Estate (18 Blocks)</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">1,240.0</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">43.8 Md</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 26,400</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 12,900</span></td>
+                <td class="px-gutter-md py-gutter-md text-right tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PKR 10,250</span></td>
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline">Mixed</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="label-md" class="font-label text-label-md text-success">PKR 39,850</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Slide-Over Immutable Audit Drawer (Hidden by default) -->
+    <aside id="audit-drawer" aria-label="Immutable ledger audit trail" class="hidden fixed inset-y-0 right-0 z-30 w-full max-w-[420px] bg-surface-container border-l border-outline p-gutter-xl flex flex-col gap-gutter-lg overflow-y-auto">
+      <div class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="audit-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Block C-4 • Audit Trail</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Append-only ledger entries</span>
+        </div>
+        <button type="button" onclick="closeAuditDrawer()" aria-label="Close audit drawer" class="w-10 h-10 rounded bg-surface-container-low text-on-surface border border-outline inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">GRN-2026-0412</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Oct 14 • 09:20</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">DAP Fertilizer Issued (18 Bags)</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PKR 198,000 • Storekeeper: Imran K.</p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">TW-LOG-8831</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Oct 28 • 06:45</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Tubewell #2 + Canal Mogha #4 (4.5 hrs)</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">PKR 14,200 Diesel • Supervisor: Bilal A.</p>
+        </div>
+
+        <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">WB-TKT-0842</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Nov 02 • 15:10</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Weighbridge Ticket • 306.25 Maunds Net</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Chashma Sugar Mills CPR #8841</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function openAuditDrawer(blockId) {
+      document.getElementById('audit-title').textContent = 'Block ' + blockId + ' • Audit Trail';
+      document.getElementById('audit-drawer').classList.remove('hidden');
+    }
+    function closeAuditDrawer() {
+      document.getElementById('audit-drawer').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

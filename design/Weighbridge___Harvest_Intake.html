@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weighbridge &amp; Harvest Intake — AgriOS South Asia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2571dc4c0fdd3fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#14532D',
+        'secondary': '#0369A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F2FE',
+        'on-secondary-container': '#0C4A6E',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-container-low': '#334155',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col">
+
+    <!-- Top App Bar (48px+ Touch Targets) -->
+    <header class="sticky top-0 z-20 bg-surface-container border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">scale</span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Weighbridge #1</span>
+      </div>
+
+      <span id="wb-sync-pill" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-outline tabular-nums">
+        <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+        <span id="wb-sync-text" data-design-text-token="label-sm" class="font-label text-label-sm">Offline • 2 queued</span>
+      </span>
+    </header>
+
+    <!-- Main Form Flow -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Step 1: Gate-Pass Lookup -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">GATE PASS</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">#GP-2026-0842</span>
+        </div>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Block B-1 • Sugarcane</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Jhang Estate • Variety CPF-253 (Ratoon-1)</p>
+      </section>
+
+      <!-- Step 2: Weight Capture -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Weight Capture</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-success-container text-on-success-container">RS-232 Live</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Gross (kg)</span>
+            <input id="gross-input" type="number" value="18450" oninput="recalcWeight()" class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-headline text-headline-sm px-gutter-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tare (kg)</span>
+            <input id="tare-input" type="number" value="6200" oninput="recalcWeight()" class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-headline text-headline-sm px-gutter-md tabular-nums">
+          </label>
+        </div>
+
+        <div class="bg-primary-container text-on-primary-container border border-outline rounded p-gutter-md flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">NET WEIGHT</span>
+            <span id="net-kg" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">12,250 kg</span>
+          </div>
+          <span id="net-maunds" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">306.25 Maunds</span>
+        </div>
+      </section>
+
+      <!-- Step 3: Quality Grading & Routing -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Quality Grading &amp; Routing</h2>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Trash %</span>
+            <input type="text" value="2.5%" class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-body text-body-md px-gutter-sm tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Moisture</span>
+            <input type="text" value="68%" class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-body text-body-md px-gutter-sm tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CCS Est</span>
+            <input type="text" value="11.4%" class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-body text-body-md px-gutter-sm tabular-nums">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Destination</span>
+          <select class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-body text-body-md px-gutter-md">
+            <option>Chashma Sugar Mills (CPR #8841)</option>
+            <option>Estate Godown #2 (Bin B)</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Thumb-Zone Primary Action -->
+      <button id="save-ticket-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="saveTicketOffline()" class="w-full min-h-[48px] px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change inline-flex items-center justify-center gap-2 cursor-pointer">
+        <span class="material-symbols-outlined" aria-hidden="true">save</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Ticket Offline</span>
+      </button>
+    </main>
+  </div>
+
+  <script>
+    let ticketQueue = 2;
+    function recalcWeight() {
+      const gross = parseFloat(document.getElementById('gross-input').value) || 0;
+      const tare = parseFloat(document.getElementById('tare-input').value) || 0;
+      const net = Math.max(0, gross - tare);
+      const maunds = (net / 40).toFixed(2);
+      document.getElementById('net-kg').textContent = net.toLocaleString() + ' kg';
+      document.getElementById('net-maunds').textContent = maunds + ' Maunds';
+    }
+    function saveTicketOffline() {
+      ticketQueue += 1;
+      document.getElementById('wb-sync-text').textContent = 'Offline • ' + ticketQueue + ' queued';
+      const btn = document.getElementById('save-ticket-btn');
+      btn.querySelector('span:last-child').textContent = 'Ticket Saved Offline';
+    }
+  </script>
+
+
+</body></html>

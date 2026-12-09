@@ -1,0 +1,6 @@
+{
+  "name": "AgriOS South Asia",
+  "description": "Estate operations, field-level unit economics P&L ledger, supervisor field map & tasks, and weighbridge harvest intake for South Asian agricultural holdings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervisor Field Map &amp; Tasks — AgriOS South Asia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a2571dc4c0fdd3fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#166534',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#14532D',
+        'secondary': '#0369A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F2FE',
+        'on-secondary-container': '#0C4A6E',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#0F172A',
+        'surface-container-low': '#F1F5F9',
+        'on-surface-container-low': '#334155',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col relative">
+
+    <!-- Top App Bar (min 48px, Glove-and-Glare Ready) -->
+    <header class="sticky top-0 z-20 bg-surface-container border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="min-h-[48px] px-gutter-md py-gutter-xs rounded bg-surface-container text-on-surface border border-outline inline-flex items-center gap-gutter-xs cursor-pointer" aria-label="Select estate">
+          <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Jhang Estate</span>
+          <span class="material-symbols-outlined text-on-surface-variant text-headline-sm" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Sync Status Pill -->
+        <span id="sync-pill" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-success-container text-on-success-container border border-outline tabular-nums">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span id="sync-label" data-design-text-token="label-sm" class="font-label text-label-sm">Synced • 2m</span>
+        </span>
+
+        <!-- Offline Map Download -->
+        <button id="offline-map-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Offline map cached for Chak 42-JB" class="w-12 h-12 rounded bg-surface-container text-on-surface border border-outline hover:bg-surface-container-low transition-colors duration-state-change ease-state-change inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">offline_pin</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Upper Viewport: Interactive Vector Field Polygon Map -->
+    <section aria-label="Estate field status map" class="relative bg-surface-container-low border-b border-outline px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <!-- Map Legend -->
+      <div class="flex items-center justify-between gap-gutter-xs flex-wrap">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Chak 42-JB • 55.5 Acres</span>
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Irrigate</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Scout</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-error" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">PHI Lock</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">OK</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Field Polygon SVG -->
+      <div class="bg-surface-container border border-outline rounded-md p-gutter-sm relative">
+        <svg viewBox="0 0 340 210" class="w-full h-auto block" role="img" aria-label="Interactive field blocks map">
+          <!-- Canal Mogha #4 Waterway Line -->
+          <path d="M 8 18 L 332 18" stroke="#0369A1" stroke-width="4" stroke-dasharray="6 4" fill="none"></path>
+          <text x="14" y="13" fill="#0369A1" font-family="Inter, sans-serif" font-size="10" font-weight="700">CANAL MOGHA #4 (WARABANDI)</text>
+
+          <!-- Block C-4: Wheat (Irrigating Today - Canal Blue) -->
+          <g class="field-poly cursor-pointer" data-block="C-4" tabindex="0" role="button" aria-label="Block C-4 Wheat, 12.5 Acres, Irrigating Today">
+            <polygon points="14,32 165,32 165,112 14,112" fill="#E0F2FE" stroke="#0369A1" stroke-width="3" rx="4"></polygon>
+            <text x="24" y="54" fill="#0C4A6E" font-family="Inter, sans-serif" font-size="13" font-weight="700">Block C-4</text>
+            <text x="24" y="72" fill="#0C4A6E" font-family="Inter, sans-serif" font-size="11" font-weight="500">Wheat • 12.5 Ac</text>
+            <text x="24" y="96" fill="#0369A1" font-family="Inter, sans-serif" font-size="10" font-weight="700">● IRRIGATE NOW</text>
+          </g>
+
+          <!-- Block A-2: Cotton (Scouting / Spray Due - Amber) -->
+          <g class="field-poly cursor-pointer" data-block="A-2" tabindex="0" role="button" aria-label="Block A-2 Cotton, 18.0 Acres, Whitefly ETL Due">
+            <polygon points="175,32 326,32 326,112 175,112" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></polygon>
+            <text x="185" y="54" fill="#78350F" font-family="Inter, sans-serif" font-size="13" font-weight="700">Block A-2</text>
+            <text x="185" y="72" fill="#78350F" font-family="Inter, sans-serif" font-size="11" font-weight="500">Cotton • 18.0 Ac</text>
+            <text x="185" y="96" fill="#B45309" font-family="Inter, sans-serif" font-size="10" font-weight="700">▲ ETL SPRAY DUE</text>
+          </g>
+
+          <!-- Block B-1: Sugarcane (PHI Locked - Red) -->
+          <g class="field-poly cursor-pointer" data-block="B-1" tabindex="0" role="button" aria-label="Block B-1 Sugarcane, 15.0 Acres, PHI Locked 5 days">
+            <polygon points="14,122 185,122 185,198 14,198" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"></polygon>
+            <text x="24" y="144" fill="#7F1D1D" font-family="Inter, sans-serif" font-size="13" font-weight="700">Block B-1</text>
+            <text x="24" y="162" fill="#7F1D1D" font-family="Inter, sans-serif" font-size="11" font-weight="500">Sugarcane • 15.0 Ac</text>
+            <text x="24" y="184" fill="#B91C1C" font-family="Inter, sans-serif" font-size="10" font-weight="700">■ PHI LOCKED (5D)</text>
+          </g>
+
+          <!-- Block D-2: Maize (On Track - Green) -->
+          <g class="field-poly cursor-pointer" data-block="D-2" tabindex="0" role="button" aria-label="Block D-2 Maize, 10.0 Acres, On Track">
+            <polygon points="195,122 326,122 326,198 195,198" fill="#DCFCE7" stroke="#15803D" stroke-width="2"></polygon>
+            <text x="205" y="144" fill="#14532D" font-family="Inter, sans-serif" font-size="13" font-weight="700">Block D-2</text>
+            <text x="205" y="162" fill="#14532D" font-family="Inter, sans-serif" font-size="11" font-weight="500">Maize • 10.0 Ac</text>
+            <text x="205" y="184" fill="#15803D" font-family="Inter, sans-serif" font-size="10" font-weight="700">✓ ON TRACK</text>
+          </g>
+        </svg>
+
+        <!-- Selected Field Quick Strip -->
+        <div id="selected-field-bar" class="mt-gutter-sm pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span id="sel-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Block C-4 • Wheat</span>
+            <span id="sel-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">12.5 Acres (100 Kanals) • No PHI Lock</span>
+          </div>
+          <span id="sel-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container shrink-0">Irrigating</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Bottom Sheet: Today's Field Plan -->
+    <main class="flex-1 bg-surface-container rounded-t-xl border-t border-outline px-gutter-lg pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Drag Handle & Section Title -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Today&#39;s Field Plan</h1>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface border border-outline tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3 Tasks</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Task 1: Critical Irrigation -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container text-on-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Block C-4 • Wheat</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">12.5 Acres (100 Kanals) • Crown-Root Stage</p>
+          </div>
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Critical</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container-low">Canal Warabandi Mogha #4 turn opens 06:30. Brackish rule: Max 50% Tubewell #2 allowed (OK).</p>
+        </div>
+
+        <footer>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openTaskDrawer(&#39;irrigation&#39;)" class="w-full min-h-[48px] px-5 py-3 rounded bg-secondary text-on-secondary hover:opacity-90 transition-colors duration-state-change ease-state-change inline-flex items-center justify-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Irrigation</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Task 2: Due Spraying with Wind Guardrail -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container text-on-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Block A-2 • Cotton</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">18.0 Acres (144 Kanals) • Whitefly ETL Re-check</p>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Due Today</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container-low tabular-nums">Imidacloprid 200SL • 250 ml/ac = 4.50 L total. Sets 14-day PHI lockout.</p>
+          <div role="region" aria-label="Spray Drift Status" data-component-id="banner-warning" data-component-type="banner" data-component-variant="warning" class="bg-warning-container text-on-warning-container border border-outline rounded p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">air</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container tabular-nums">Wind 8 km/h • Safe for spray until 11:00 AM</span>
+          </div>
+        </div>
+
+        <footer>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openTaskDrawer(&#39;spray&#39;)" class="w-full min-h-[48px] px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change inline-flex items-center justify-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pest_control</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log Spray</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Task 3: PHI Harvest Lockout -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container text-on-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Block B-1 • Sugarcane</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">15.0 Acres • Variety CPF-253 (Ratoon-1)</p>
+          </div>
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container shrink-0">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">PHI Locked</span>
+          </span>
+        </header>
+
+        <div role="region" aria-label="PHI Harvest Lockout" data-component-id="banner-error" data-component-type="banner" data-component-variant="error" class="bg-error-container text-on-error-container border border-outline rounded p-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-error shrink-0 mt-0.5" aria-hidden="true">gpp_maybe</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Harvest Blocked Until Nov 18</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container tabular-nums">5 days remaining • Chlorpyrifos 40EC sprayed Nov 04. Agronomist override required.</p>
+          </div>
+        </div>
+
+        <footer>
+          <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full min-h-[48px] px-5 py-3 rounded bg-surface-container-low text-on-surface-variant border border-outline cursor-not-allowed inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Harvest Locked (5d)</span>
+          </button>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Offline Task Execution Modal / Sheet (Hidden by default) -->
+    <div id="task-drawer" class="hidden fixed inset-0 z-30 bg-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-surface-container border-t border-outline rounded-t-xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Log Irrigation</h2>
+          <button type="button" onclick="closeTaskDrawer()" aria-label="Close task form" class="w-12 h-12 rounded bg-surface-container-low text-on-surface border border-outline inline-flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="drawer-field-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Water Source</span>
+            <select id="drawer-source" class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-body text-body-lg px-gutter-md">
+              <option>Canal Warabandi Mogha #4 (1.8 Cusec)</option>
+              <option>Tubewell #2 Diesel (Max 50% Blend)</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="drawer-qty-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Planned Duration (Hours)</span>
+            <input id="drawer-qty" type="text" value="4.5" class="min-h-[48px] rounded border border-outline bg-surface text-on-surface font-body text-body-lg px-gutter-md tabular-nums">
+          </label>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="saveOffline()" class="w-full min-h-[48px] px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change inline-flex items-center justify-center gap-2 cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Offline</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const blockData = {
+      'C-4': {
+        title: 'Block C-4 • Wheat (Crown-Root)',
+        meta: '12.5 Acres (100 Kanals) • No PHI Lock',
+        badge: 'Irrigating',
+        badgeClass: 'bg-secondary-container text-on-secondary-container'
+      },
+      'A-2': {
+        title: 'Block A-2 • Cotton (Squaring)',
+        meta: '18.0 Acres (144 Kanals) • Whitefly ETL Due',
+        badge: 'Scout Due',
+        badgeClass: 'bg-warning-container text-on-warning-container'
+      },
+      'B-1': {
+        title: 'Block B-1 • Sugarcane (Ratoon-1)',
+        meta: '15.0 Acres (120 Kanals) • Locked until Nov 18',
+        badge: 'PHI Locked',
+        badgeClass: 'bg-error-container text-on-error-container'
+      },
+      'D-2': {
+        title: 'Block D-2 • Maize (Vegetative)',
+        meta: '10.0 Acres (80 Kanals) • On Track',
+        badge: 'On Track',
+        badgeClass: 'bg-success-container text-on-success-container'
+      }
+    };
+
+    let queuedCount = 0;
+
+    document.querySelectorAll('.field-poly').forEach(el => {
+      el.addEventListener('click', () => {
+        const key = el.getAttribute('data-block');
+        const info = blockData[key];
+        if (!info) return;
+        document.querySelectorAll('.field-poly polygon').forEach(p => p.setAttribute('stroke-width', '2'));
+        el.querySelector('polygon').setAttribute('stroke-width', '3.5');
+        document.getElementById('sel-title').textContent = info.title;
+        document.getElementById('sel-meta').textContent = info.meta;
+        const badge = document.getElementById('sel-badge');
+        badge.textContent = info.badge;
+        badge.className = 'font-label text-label-sm px-2.5 py-1 rounded-full shrink-0 ' + info.badgeClass;
+      });
+    });
+
+    function openTaskDrawer(type) {
+      const drawer = document.getElementById('task-drawer');
+      const title = document.getElementById('drawer-title');
+      const fieldLabel = document.getElementById('drawer-field-label');
+      const qtyLabel = document.getElementById('drawer-qty-label');
+      const qtyInput = document.getElementById('drawer-qty');
+
+      if (type === 'spray') {
+        title.textContent = 'Log Spray • Block A-2';
+        fieldLabel.textContent = 'Chemical Batch';
+        document.getElementById('drawer-source').innerHTML = '<option>Imidacloprid 200SL (Batch #IM-402)</option><option>Acetamiprid 20SP (Batch #AC-119)</option>';
+        qtyLabel.textContent = 'Actual Volume Used (Liters)';
+        qtyInput.value = '4.50';
+      } else {
+        title.textContent = 'Log Irrigation • Block C-4';
+        fieldLabel.textContent = 'Water Source';
+        document.getElementById('drawer-source').innerHTML = '<option>Canal Warabandi Mogha #4 (1.8 Cusec)</option><option>Tubewell #2 Diesel (Max 50% Blend)</option>';
+        qtyLabel.textContent = 'Runtime Duration (Hours)';
+        qtyInput.value = '4.5';
+      }
+      drawer.classList.remove('hidden');
+    }
+
+    function closeTaskDrawer() {
+      document.getElementById('task-drawer').classList.add('hidden');
+    }
+
+    function saveOffline() {
+      queuedCount += 1;
+      const pill = document.getElementById('sync-pill');
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-warning-container text-on-warning-container border border-outline tabular-nums';
+      dot.className = 'w-2 h-2 rounded-full bg-warning';
+      label.textContent = 'Offline • ' + queuedCount + ' queued';
+      closeTaskDrawer();
+    }
+  </script>
+
+
+</body></html>
