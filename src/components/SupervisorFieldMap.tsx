@@ -121,7 +121,7 @@ export function SupervisorFieldMap() {
           : 'text-success';
 
   return (
-    <main className="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+    <div className="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
       {/* Supervisor Field Sub-Header (48px+ Glove-and-Glare Ready Touch Targets) */}
       <div className="bg-surface-container border border-outline rounded-xl px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
         <div className="flex items-center gap-gutter-sm min-w-0">
@@ -583,6 +583,6 @@ export function SupervisorFieldMap() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

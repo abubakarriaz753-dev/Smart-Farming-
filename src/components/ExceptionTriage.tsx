@@ -33,7 +33,7 @@ export function ExceptionTriage() {
   }, [exceptions, statusFilter]);
 
   return (
-    <main className="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+    <div className="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
       {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-gutter-lg">
         <div className="flex flex-col gap-gutter-xs">
@@ -143,7 +143,7 @@ export function ExceptionTriage() {
           ))
         )}
       </section>
-    </main>
+    </div>
   );
 }
 
